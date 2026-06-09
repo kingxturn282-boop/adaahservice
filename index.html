@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADAAH SERVICE PARLOUR</title>
+    <!-- Tailwind CSS for modern design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background-color: #0b0f19;
+            color: #f3f4f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        /* Glow Background Effects */
+        .glow-bg {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(0,0,0,0) 70%);
+            top: 10%;
+            left: -5%;
+            z-index: -1;
+        }
+        .glow-bg-2 {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(236, 72, 153, 0.1) 0%, rgba(0,0,0,0) 70%);
+            bottom: 10%;
+            right: -5%;
+            z-index: -1;
+        }
+        .sharp-text {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+        .card-glow {
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+    </style>
+</head>
+<body class="relative min-h-screen flex items-center justify-center p-4 overflow-x-hidden">
+
+    <div class="glow-bg"></div>
+    <div class="glow-bg-2"></div>
+
+    <div class="w-full max-w-md bg-[#111827]/80 backdrop-blur-md p-6 rounded-2xl card-glow">
+        
+        <!-- ================= PAGE 1: DETAILS & PLANS ================= -->
+        <div id="page1">
+            <h1 class="text-3xl font-extrabold text-center tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-500 sharp-text mb-6">
+                ADAH SERVICE PARLOUR
+            </h1>
+
+            <!-- User Form -->
+            <div class="space-y-4 mb-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Naam (Name)</label>
+                    <input type="text" id="userName" class="w-full bg-[#1f2937] border border-gray-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-indigo-500 transition" placeholder="Apna naam likhein">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Umar (Age)</label>
+                    <input type="number" id="userAge" class="w-full bg-[#1f2937] border border-gray-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-indigo-500 transition" placeholder="Apni Age likhein">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-400 mb-1">WhatsApp Number</label>
+                    <div class="flex gap-2">
+                        <input type="tel" id="userPhone" class="flex-1 bg-[#1f2937] border border-gray-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:border-indigo-500 transition" placeholder="WhatsApp number dalein">
+                        <button onclick="sendOTP()" class="bg-indigo-600 hover:bg-indigo-700 text-sm font-medium px-3 rounded-lg transition text-white">Send OTP</button>
+                    </div>
+                </div>
+                <!-- OTP Verification Field (Hidden initially) -->
+                <div id="otpSection" class="hidden transition-all duration-300">
+                    <label class="block text-sm font-medium text-gray-400 mb-1">Enter OTP (Demo: 1234)</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="otpInput" class="flex-1 bg-[#1f2937] border border-gray-700 rounded-lg px-4 py-2.5 text-white text-center tracking-widest focus:outline-none focus:border-indigo-500 transition" placeholder="0000">
+                        <button onclick="verifyOTP()" class="bg-emerald-600 hover:bg-emerald-700 text-sm font-medium px-4 rounded-lg transition text-white">Verify</button>
+                    </div>
+                    <p id="otpSuccessMsg" class="text-xs text-emerald-400 mt-1 hidden">✓ OTP Verified Successfully!</p>
+                </div>
+            </div>
+
+            <!-- Notice Box -->
+            <div class="border border-amber-500/30 bg-amber-500/5 p-4 rounded-xl mb-6 text-sm text-amber-200/90 leading-relaxed">
+                <span class="font-bold text-amber-400 block mb-1">NOTICE:</span>
+                Continue to get paid video call service, when success the payment send your payment receipt on WhatsApp number <span class="text-white font-semibold">[9354625264]</span>.
+            </div>
+
+            <!-- Available Plans -->
+            <div class="mb-6">
+                <h3 class="text-md font-bold text-gray-300 mb-3 tracking-wide uppercase text-xs">Available Plans :</h3>
+                <div class="space-y-2 text-sm">
+                    <div class="bg-[#1f2937]/50 p-3 rounded-lg flex justify-between border border-gray-800">
+                        <span>15 Minutes Service</span> <span class="font-bold text-indigo-400">₹150</span>
+                    </div>
+                    <div class="bg-[#1f2937]/50 p-3 rounded-lg flex justify-between border border-gray-800">
+                        <span>20 Minutes Service</span> <span class="font-bold text-indigo-400">₹190</span>
+                    </div>
+                    <div class="bg-[#1f2937]/50 p-3 rounded-lg flex justify-between border border-gray-800">
+                        <span>30 Minutes Service</span> <span class="font-bold text-indigo-400">₹230</span>
+                    </div>
+                    <!-- Special Plan -->
+                    <div class="bg-gradient-to-r from-pink-500/10 to-indigo-500/10 border border-pink-500/30 p-3 rounded-lg">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-semibold text-pink-400 text-xs tracking-wider uppercase">Special 30% Discount</span>
+                            <span class="text-xs bg-pink-500 text-white px-1.5 py-0.5 rounded font-bold">1 HOUR</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-400">1 Hour Service Plan</span>
+                            <span class="font-bold text-emerald-400"><del class="text-gray-500 mr-1.5 font-normal text-xs">₹460</del>₹322</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Small Receipt Notice -->
+            <p class="text-xs text-gray-400 text-center italic mb-6">
+                Payment ke baad uski receipt bhejte hi aap approval ho jayenge video call service ke liye.
+            </p>
+
+            <!-- Get Service Button -->
+            <button onclick="goToPaymentPage()" id="getServiceBtn" disabled class="w-full bg-gray-600 cursor-not-allowed text-white font-bold py-3 rounded-xl transition shadow-lg opacity-50" title="Pehle OTP verify karein">
+                GET SERVICE
+            </button>
+        </div>
+
+        <!-- ================= PAGE 2: PAYMENT PAGE ================= -->
+        <div id="page2" class="hidden">
+            <h2 class="text-xl font-bold text-center text-white mb-6 tracking-wide">Secure Payment Gateway</h2>
+            
+            <!-- Timer Display -->
+            <div class="text-center mb-6 bg-red-500/10 border border-red-500/20 py-2 rounded-lg">
+                <p class="text-xs text-red-400 uppercase tracking-widest font-semibold">QR Code expires in</p>
+                <p id="timer" class="text-2xl font-mono font-bold text-red-400">05:00</p>
+            </div>
+
+            <!-- QR Code Section -->
+            <div class="flex flex-col items-center justify-center mb-6">
+                <button onclick="generateQR()" id="genQrBtn" class="bg-gradient-to-r from-indigo-600 to-pink-600 hover:from-indigo-700 hover:to-pink-700 text-white text-sm font-bold py-2.5 px-6 rounded-lg transition mb-4 shadow-md">
+                    Generate QR
+                </button>
+                
+                <!-- QR Image Placeholder -->
+                <div id="qrContainer" class="hidden w-48 h-48 bg-white p-3 rounded-xl shadow-inner flex items-center justify-center mb-4">
+                    <!-- YAHAN APNA QR CODE LAGAEN (Neeche instruction padhein) -->
+                    <img id="qrImage" src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=upi://pay?pa=itz46388@oksbi&pn=Najama%20Najama" alt="UPI QR Code" class="w-full h-full object-contain">
+                </div>
+
+                <!-- UPI ID Text -->
+                <div class="text-center">
+                    <p class="text-xs text-gray-400 mb-1">UPI ID:</p>
+                    <p class="text-md font-mono font-bold text-indigo-400 tracking-wider">itz46388@oksbi</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-2 gap-4 mt-8">
+                <button onclick="goBack()" class="bg-[#1f2937] hover:bg-gray-700 text-gray-300 font-medium py-3 rounded-xl transition border border-gray-700">
+                    ← Back
+                </button>
+                <button onclick="goToNoticePage()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl transition shadow-lg">
+                    Payment Done
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= PAGE 3: FINAL NOTICE PAGE ================= -->
+        <div id="page3" class="hidden text-center space-y-6 py-4">
+            <div class="w-16 h-16 bg-emerald-500/10 border border-emerald-500/30 rounded-full flex items-center justify-center mx-auto text-emerald-400 text-3xl font-bold">
+                ✓
+            </div>
+            <h2 class="text-xl font-bold text-white tracking-wide">Request Submitted!</h2>
+            
+            <p class="text-gray-300 text-sm leading-relaxed text-left bg-[#1f2937]/50 p-4 rounded-xl border border-gray-800">
+                Agar tumne payment ki hai aur service lena chahte ho toh us payment ki receipt <span class="text-emerald-400 font-bold">9354625264</span> is number par whatsapp karo then video call ke liye successfully applicable honge.
+            </p>
+
+            <button onclick="resetFlow()" class="text-xs text-gray-500 hover:text-indigo-400 transition underline pt-4 block mx-auto">
+                Go back to home
+            </button>
+        </div>
+
+    </div>
+
+    <!-- JavaScript for Logic -->
+    <script>
+        let isOtpVerified = false;
+        let countdownTimer;
+
+        // 1. Mock OTP System
+        function sendOTP() {
+            const phone = document.getElementById('userPhone').value;
+            if(!phone || phone.length < 10) {
+                alert('Kripya sahi WhatsApp number dalein.');
+                return;
+            }
+            document.getElementById('otpSection').classList.remove('hidden');
+            alert('Demo OTP "1234" aapke number par bhej diya gaya hai.');
+        }
+
+        function verifyOTP() {
+            const otpInput = document.getElementById('otpInput').value;
+            if(otpInput === '1234') {
+                isOtpVerified = true;
+                document.getElementById('otpSuccessMsg').classList.remove('hidden');
+                const btn = document.getElementById('getServiceBtn');
+                btn.removeAttribute('disabled');
+                btn.classList.remove('bg-gray-600', 'cursor-not-allowed', 'opacity-50');
+                btn.classList.add('bg-gradient-to-r', 'from-indigo-600', 'to-pink-600', 'hover:from-indigo-700', 'hover:to-pink-700');
+            } else {
+                alert('Galat OTP! Kripya "1234" dalein.');
+            }
+        }
+
+        // 2. Navigation
+        function goToPaymentPage() {
+            const name = document.getElementById('userName').value;
+            const age = document.getElementById('userAge').value;
+            if(!name || !age) {
+                alert('Kripya apna Naam aur Umar bharein.');
+                return;
+            }
+            document.getElementById('page1').classList.add('hidden');
+            document.getElementById('page2').classList.remove('hidden');
+        }
+
+        function goBack() {
+            clearInterval(countdownTimer);
+            document.getElementById('timer').innerText = "05:00";
+            document.getElementById('qrContainer').classList.add('hidden');
+            document.getElementById('genQrBtn').classList.remove('hidden');
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('page1').classList.remove('hidden');
+        }
+
+        function goToNoticePage() {
+            clearInterval(countdownTimer);
+            document.getElementById('page2').classList.add('hidden');
+            document.getElementById('page3').classList.remove('hidden');
+        }
+
+        function resetFlow() {
+            location.reload();
+        }
+
+        // 3. QR & Timer Logic
+        function generateQR() {
+            document.getElementById('genQrBtn').classList.add('hidden');
+            document.getElementById('qrContainer').classList.remove('hidden');
+            startTimer(300); // 5 minutes = 300 seconds
+        }
+
+        function startTimer(duration) {
+            let timer = duration, minutes, seconds;
+            clearInterval(countdownTimer);
+            countdownTimer = setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                document.getElementById('timer').innerText = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    clearInterval(countdownTimer);
+                    document.getElementById('timer').innerText = "EXPIRED";
+                    document.getElementById('qrContainer').style.opacity = 0.3;
+                    alert('QR Code expire ho gaya hai, kripya page back karke dubara generate karein.');
+                }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
